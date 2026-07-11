@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-inter);
+    color: #0D1B2A;
+    background: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-playfair); }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply text-xs font-semibold tracking-widest uppercase text-gold mb-3;
+  }
+  .section-title {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-ink leading-tight;
+  }
+  .section-subtitle {
+    @apply text-lg text-ink-soft leading-relaxed;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 bg-gold text-ink font-semibold rounded-lg
+           hover:bg-gold-dark transition-all duration-200 text-sm;
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 border border-white/30 text-white font-medium
+           rounded-lg hover:bg-white/10 hover:border-white/50 transition-all duration-200 text-sm;
+  }
+  .btn-outline-dark {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 border border-ink/20 text-ink font-medium
+           rounded-lg hover:bg-ink hover:text-white transition-all duration-200 text-sm;
+  }
+  .service-card {
+    @apply bg-white border border-gray-100 rounded-2xl p-8 hover:border-gold/30 hover:shadow-lg
+           transition-all duration-300 cursor-pointer group;
+  }
+  .page-hero {
+    @apply bg-ink pt-32 pb-20 relative overflow-hidden;
+  }
+  .credential-badge {
+    @apply flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3
+           hover:border-gold/30 transition-all duration-200;
+  }
+}
+
+/* Scroll reveal animation utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #C8973A, #E8B84B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #C8973A; border-radius: 3px; }
+
+/* Grid pattern */
+.bg-grid-pattern {
+  background-image: repeating-linear-gradient(
+    90deg, rgba(200,151,58,0.06) 0, rgba(200,151,58,0.06) 1px,
+    transparent 1px, transparent 80px
+  ), repeating-linear-gradient(
+    0deg, rgba(200,151,58,0.06) 0, rgba(200,151,58,0.06) 1px,
+    transparent 1px, transparent 80px
+  );
+}
+
+/* Form inputs */
+.form-input {
+  @apply w-full px-4 py-3 text-sm border border-gray-200 rounded-lg bg-gray-50
+         focus:outline-none focus:border-gold focus:bg-white transition-all duration-200 text-ink;
+}
+.form-label {
+  @apply block text-xs font-semibold text-ink-mid mb-2 uppercase tracking-wide;
+}
+
+/* Compliance calendar */
+.cal-badge {
+  @apply text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full;
+}
