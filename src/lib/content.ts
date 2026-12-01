@@ -14,7 +14,7 @@ export const firm = {
   email: 'info@ankgassociates.com',
   emailSecondary: 'ankgassociates@gmail.com',
   website: 'https://ankgassociates.com',
-  logoUrl: 'https://ankgassociates.com/wp-content/uploads/2025/10/logonew.png',
+  logoUrl: '/images/logo.png',
   address: {
     line1: '228, 2nd Floor, Amrapali Corporate Hub',
     line2: 'Sector-2, IMT Manesar',
@@ -91,8 +91,7 @@ export const partners: Partner[] = [
     quals: 'B.Com., F.C.A.',
     role: 'Founding Partner',
     experience: '32 years',
-    photo:
-      'https://ankgassociates.com/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-06-at-8.34.58-AM.jpeg',
+    photo: '/images/partners/naresh-kumar-gupta.jpeg',
     badges: ['Statutory Audits', 'Bank Audits', 'NBFC & RBI', 'AML Certified', 'Business Valuation'],
     shortSummary:
       'With 32 years of professional experience, specialising in auditing, banking, income tax, NBFC regulations and business valuation. Certified Anti-Money Laundering professional.',
@@ -123,8 +122,7 @@ export const partners: Partner[] = [
     quals: 'B.Com. (Hons), F.C.A., DISA, Social Auditor (ISAID)',
     role: 'Partner',
     experience: '14+ years',
-    photo:
-      'https://ankgassociates.com/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-06-at-8.34.56-AM.jpeg',
+    photo: '/images/partners/asha-k-sharma.jpeg',
     badges: ['NIRC Award 2023-24 & 2024-25', 'MEC STBA Delhi 2025-27', 'DISA Certified', 'GST Specialist', 'Social Auditor'],
     shortSummary:
       '14+ years of expertise in GST, income tax litigation, investigation audits, startup advisory and corporate training. Elected MEC of Sales Tax Bar Association Delhi 2025-27.',
@@ -178,4 +176,15 @@ export const clientSectors = [
   'Startups & SMEs',
   'NGOs & Charitable Trusts',
   'NRI Individuals',
+]
+
+// Categories used to organise documents in the client portal.
+export const documentCategories = [
+  'Income Tax / ITR',
+  'GST',
+  'TDS / TCS',
+  'Audit & Reports',
+  'ROC / MCA',
+  'Invoices & Statements',
+  'Other',
 ]

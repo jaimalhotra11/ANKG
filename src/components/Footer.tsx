@@ -12,6 +12,7 @@ const company = [
   { href: '/compliance-calendar', label: 'Compliance Calendar' },
   { href: '/career', label: 'Career' },
   { href: '/contact', label: 'Contact Us' },
+  { href: '/login', label: 'Client Login' },
   { href: '/privacy', label: 'Privacy Policy' },
 ]
 

@@ -63,3 +63,16 @@ Website copy is written to align with ICAI's Code of Ethics restrictions on adve
 - `sage` (#1E5C45) — Secondary accent
 - `cream` (#FAFAF8) — Light background
 # ANKG
+
+## Client Portal setup (`/login`, `/portal`, `/admin`)
+
+Existing clients sign in with their email + a one-time code and download documents the firm uploads, instead of receiving them by email again and again. Staff upload from `/admin`. Backend: **MongoDB** (database + GridFS file storage) + **Gmail** (sends OTP codes and notification emails via SMTP).
+
+One-time setup:
+
+1. **MongoDB Atlas** — create a free cluster at [mongodb.com/cloud/atlas](https://mongodb.com/cloud/atlas). Create a database user and copy the connection string (*Connect → Drivers*). Under *Network Access*, add `0.0.0.0/0` so Vercel's serverless functions (no fixed IP) can connect.
+2. **Gmail app password** — on the Google account that will send mail, turn on **2-Step Verification**, then create an App Password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
+3. **Session secret** — generate one with `openssl rand -base64 32`.
+4. Copy the variables from `.env.local.example` into `.env.local` (and into Vercel project settings): `MONGODB_URI`, `MONGODB_DB`, `AUTH_SECRET`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `ADMIN_EMAILS` (staff allowed in `/admin`).
+
+How access works: a document is attached to a client *email address*. A client who proves they own that address (via the emailed one-time code) sees only their own documents — enforced in application code on every query and on every download. Sign-in sessions are a signed, httpOnly cookie (JWT) with no server-side session store. Files are stored in MongoDB GridFS and streamed to the client only after an ownership check on each request — never exposed via a public or long-lived URL. One-time codes expire after 10 minutes, allow at most 5 incorrect attempts, and are rate-limited to one request per 45 seconds per email. Notification emails never include attachments or document names.

@@ -30,6 +30,12 @@ const sections = [
     ],
   },
   {
+    title: '3A. Client Portal',
+    body: [
+      'Existing clients may sign in to a secure client portal using their email address and a one-time code sent to that address. We store the email address used to sign in and the documents we upload for that client in our database. One-time codes and notification emails (which contain no document details or attachments) are sent from our office email account. Each client can only access documents linked to their own verified email address.',
+    ],
+  },
+  {
     title: '4. Data Retention',
     body: [
       'We retain enquiry and application information only for as long as reasonably necessary to respond to your request or, in the case of job applications, to consider you for current or near-term openings, after which it is deleted or archived securely.',

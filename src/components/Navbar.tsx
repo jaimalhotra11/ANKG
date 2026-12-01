@@ -204,7 +204,17 @@ export default function Navbar() {
                 Career
               </Link>
 
-              <Link href="/contact" className="btn-primary ml-3">
+              <Link
+                href="/login"
+                className={`ml-2 px-3.5 py-2 text-sm font-medium rounded-lg border transition-colors ${
+                  isActive('/login') || isActive('/portal')
+                    ? 'text-gold border-gold/40'
+                    : 'text-ink-mid border-gray-200 hover:border-gold/40 hover:text-gold'
+                }`}
+              >
+                Client Login
+              </Link>
+              <Link href="/contact" className="btn-primary ml-2">
                 Get in Touch
               </Link>
             </div>
@@ -299,6 +309,7 @@ export default function Navbar() {
               <Link href="/blog" className="block px-3 py-3 text-sm font-medium text-ink-mid hover:text-ink rounded-lg hover:bg-gray-50">Blog</Link>
               <Link href="/compliance-calendar" className="block px-3 py-3 text-sm font-medium text-ink-mid hover:text-ink rounded-lg hover:bg-gray-50">Compliance Calendar</Link>
               <Link href="/career" className="block px-3 py-3 text-sm font-medium text-ink-mid hover:text-ink rounded-lg hover:bg-gray-50">Career</Link>
+              <Link href="/login" className="block px-3 py-3 text-sm font-medium text-ink-mid hover:text-ink rounded-lg hover:bg-gray-50">Client Login</Link>
               <Link href="/contact" className="btn-primary mt-2 justify-center">Get in Touch</Link>
             </div>
           </div>
